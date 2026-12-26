@@ -8,7 +8,20 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<h1>Kamar Minimalis</h1>
+<main id="scene"></main>
+<aside>
+  <h1>Kamar minimalis</h1>
+  <p>Klik benda di kamar atau pilih dari daftar.</p>
+  <select id="pick" aria-label="Pilih benda"></select>
+  <div id="sliders"></div>
+  <button id="reset">Reset benda</button>
+  <h2>Kamera</h2>
+  <button id="free">Awal</button><button id="front">Depan</button><button id="top">Atas</button>
+  <h2>Cahaya</h2>
+  <button id="day">Siang</button><button id="night">Malam</button>
+  <label>Intensitas <input type="range" id="power" min="0" max="2" step="0.05" value="1"></label>
+  <label>Warna <input type="color" id="color" value="#ffffff"></label>
+</aside>
 <script type="module" src="script.js"></script>
 </body>
 </html>
