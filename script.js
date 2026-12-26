@@ -63,9 +63,52 @@ $('reset').onclick = () => {
   select(pick.value);
 };
 
-scene.background = new THREE.Color('#b9c4f0');
-camera.position.set(11, 9, 13);
-controls.target.set(0, 1.5, -1);
-controls.update();
+// Kamera
+function view(position, target) {
+  camera.position.set(...position);
+  controls.target.set(...target);
+  controls.update();
+}
+$('free').onclick = () => view([11, 9, 13], [0, 1.5, -1]);
+$('front').onclick = () => view([0, 4, 17], [0, 2.5, 0]);
+$('top').onclick = () => view([0, 19, .01], [0, 0, 0]);
+
+// Cahaya
+let night = false;
+function light() {
+  const p = Number($('power').value);
+  hemi.intensity = (night ? .35 : 1.6) * p;
+  sun.intensity = (night ? .3 : 1.8) * p;
+  hemi.color.set($('color').value);
+  sun.color.set($('color').value);
+}
+function mode(isNight) {
+  night = isNight;
+  $('color').value = night ? '#8f9dff' : '#fff4e6';
+  scene.background = new THREE.Color(night ? '#120c22' : '#b9c4f0');
+  bulb.intensity = night ? 14 : 1;
+  glow.emissiveIntensity = night ? 1.6 : .2;
+  sky.color.set(night ? '#1b2250' : '#a9d8ff');
+  sky.emissive.copy(sky.color);
+  light();
+}
+$('day').onclick = () => mode(false);
+$('night').onclick = () => mode(true);
+$('power').oninput = $('color').oninput = light;
+
+mode(false);
+$('night').onclick = () => mode(true);
+$('power').oninput = $('color').oninput = light;
+
+new ResizeObserver(() => {
+  const { clientWidth: w, clientHeight: h } = box;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 65 : 45;
+  camera.updateProjectionMatrix();
+}).observe(box);
+
+mode(false);
 select('bed');
+$('free').click();
 renderer.setAnimationLoop(() => { outline.update(); renderer.render(scene, camera); });
