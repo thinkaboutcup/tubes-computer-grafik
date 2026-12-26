@@ -83,6 +83,19 @@ $('reset').onclick = () => {
   select(pick.value);
 };
 
+// Klik benda (raycasting). Geseran kamera tidak dianggap klik.
+const ray = new THREE.Raycaster();
+let down;
+renderer.domElement.onpointerdown = e => down = [e.clientX, e.clientY];
+renderer.domElement.onpointerup = e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
+  let hit = ray.intersectObjects(Object.values(items))[0]?.object;
+  while (hit && !hit.userData.id) hit = hit.parent;
+  if (hit) select(hit.userData.id);
+};
+
 // Kamera
 function view(position, target) {
   camera.position.set(...position);
@@ -113,10 +126,6 @@ function mode(isNight) {
   light();
 }
 $('day').onclick = () => mode(false);
-$('night').onclick = () => mode(true);
-$('power').oninput = $('color').oninput = light;
-
-mode(false);
 $('night').onclick = () => mode(true);
 $('power').oninput = $('color').oninput = light;
 
