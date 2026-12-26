@@ -23,7 +23,6 @@ sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 });
 scene.add(hemi, sun);
 
-// Tekstur foto kelompok (gambar sementara jika file belum ada)
 function showPhoto(texture) {
   texture.colorSpace = THREE.SRGBColorSpace;
   // potong tengah supaya foto tidak gepeng
@@ -33,7 +32,7 @@ function showPhoto(texture) {
   photo.material.map = texture;
   photo.material.needsUpdate = true;
 }
-new THREE.TextureLoader().load('./assets/foto-kelompok.jpg', showPhoto, undefined, () => {
+new THREE.TextureLoader().load('./assets/aestethic.jpg', showPhoto, undefined, () => {
   const c = document.createElement('canvas');
   c.width = 510; c.height = 350;
   const g = c.getContext('2d');
