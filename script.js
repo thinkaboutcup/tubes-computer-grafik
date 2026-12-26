@@ -23,6 +23,26 @@ sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 });
 scene.add(hemi, sun);
 
+// Tekstur foto kelompok (gambar sementara jika file belum ada)
+function showPhoto(texture) {
+  texture.colorSpace = THREE.SRGBColorSpace;
+  // potong tengah supaya foto tidak gepeng
+  const ratio = texture.image.width / texture.image.height, frame = 2.55 / 1.75;
+  texture.repeat.set(Math.min(1, frame / ratio), Math.min(1, ratio / frame));
+  texture.offset.set((1 - texture.repeat.x) / 2, (1 - texture.repeat.y) / 2);
+  photo.material.map = texture;
+  photo.material.needsUpdate = true;
+}
+new THREE.TextureLoader().load('./assets/foto-kelompok.jpg', showPhoto, undefined, () => {
+  const c = document.createElement('canvas');
+  c.width = 510; c.height = 350;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e8b4c8'; g.fillRect(0, 0, 510, 350);
+  g.fillStyle = '#32344a'; g.font = '32px sans-serif'; g.textAlign = 'center';
+  g.fillText('Foto kelompok', 255, 185);
+  showPhoto(new THREE.CanvasTexture(c));
+});
+
 // Pilih benda dan transformasi
 const pick = $('pick');
 for (const [id, g] of Object.entries(items)) pick.add(new Option(g.userData.label, id));
@@ -112,3 +132,10 @@ mode(false);
 select('bed');
 $('free').click();
 renderer.setAnimationLoop(() => { outline.update(); renderer.render(scene, camera); });
+
+export function buildRoom(scene) {
+  box(scene, 12, .2, 12, '#b8a9a4', 0, -.1, 0);     // lantai
+  box(scene, 12, 6, .2, '#8389ad', 0, 3, -6.1);     // dinding belakang
+  box(scene, .2, 6, 12, '#b3b0d0', -6.1, 3, 0);     // dinding kiri
+  box(scene, 3.2, .8, 4, '#f5edf8', -3, .4, -3.8);  // kasur
+}
