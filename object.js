@@ -34,6 +34,30 @@ function woodTexture() {
   return t;
 }
 
+// Poster karakter anime orisinal, digambar dengan canvas
+function animeTexture() {
+  const c = document.createElement('canvas');
+  c.width = 300; c.height = 380;
+  const g = c.getContext('2d');
+  const oval = (color, x, y, rx, ry) => {
+    g.fillStyle = color; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill();
+  };
+  g.fillStyle = '#f6e3ea'; g.fillRect(0, 0, 300, 380);
+  oval('#8a7aa8', 150, 170, 115, 130);
+  oval('#ffe0c7', 150, 195, 85, 100);
+  oval('#8a7aa8', 150, 110, 95, 45);
+  for (const x of [115, 185]) {
+    oval('#1b1b3a', x, 200, 18, 27);
+    oval('#a8d8e0', x, 208, 11, 14);
+    oval('#ffffff', x - 6, 188, 6, 8);
+  }
+  oval('#d9577f', 150, 260, 12, 6);
+  g.fillStyle = '#8389ad'; g.fillRect(70, 300, 160, 80);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 export function buildRoom(scene) {
   const room = new THREE.Group();
   scene.add(room);
@@ -63,6 +87,10 @@ export function buildRoom(scene) {
   box(g, 3.2, .12, 2.6, C.purple, 0, .98, .65);
   box(g, 3.3, 1.8, .25, C.black, 0, .9, -2);
   for (const x of [-.75, .75]) box(g, 1.1, .25, .7, C.pink, x, 1.05, -1.4);
+
+  // karakter bantal peluk buatan sendiri (bentuk kucing)
+  ball(g, .28, C.white, 1.1, 1.3, -.4);
+  for (const x of [.95, 1.25]) add(g, new THREE.ConeGeometry(.1, .2, 4), C.white, x, 1.58, -.4);
 
   g = item('desk', 'Meja gaming', 3.5, 0, -4.9);
   box(g, 2.8, .15, 1.3, C.wood, 0, 1.4, 0);
@@ -116,6 +144,22 @@ export function buildRoom(scene) {
   g = item('poster', 'Foto kelompok', -3, 3.6, -5.95);
   box(g, 2.8, 2, .08, C.black, 0, 0, 0);
   const photo = add(g, new THREE.PlaneGeometry(2.55, 1.75), new THREE.MeshBasicMaterial(), 0, 0, .06);
+
+  g = item('anime', 'Poster anime', .8, 4.3, -5.95);
+  add(g, new THREE.PlaneGeometry(1.5, 1.9), new THREE.MeshBasicMaterial({ map: animeTexture() }), 0, 0, .05);
+
+  g = item('shelf', 'Rak manga & figure', 5.2, 0, -1);
+  for (const z of [-1, 1]) box(g, .7, 2.4, .1, C.wood, 0, 1.2, z);
+  for (const y of [.1, 1.2, 2.35]) box(g, .7, .1, 2.1, C.wood, 0, y, 0);
+  [C.pink, C.purple, C.white, C.lilac, C.black, C.pink].forEach((m, i) => {
+    box(g, .5, .75, .2, m, 0, .53, -.8 + i * .25);
+    box(g, .5, .6, .2, m, 0, 1.55, .8 - i * .25);
+  });
+
+  // figure robot di atas rak
+  box(g, .3, .4, .3, C.white, 0, 2.75, 0);
+  box(g, .36, .3, .36, C.pink, 0, 3.1, 0);
+  box(g, .02, .07, .24, cyan, -.19, 3.12, 0);
 
   return { items, photo, bulb };
 }
