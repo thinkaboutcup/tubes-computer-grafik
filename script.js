@@ -32,7 +32,7 @@ function showPhoto(texture) {
   photo.material.map = texture;
   photo.material.needsUpdate = true;
 }
-new THREE.TextureLoader().load('./assets/aestethic.jpg', showPhoto, undefined, () => {
+new THREE.TextureLoader().load('./assets/aesthetic.jpg', showPhoto, undefined, () => {
   const c = document.createElement('canvas');
   c.width = 510; c.height = 350;
   const g = c.getContext('2d');
@@ -82,6 +82,19 @@ $('reset').onclick = () => {
   select(pick.value);
 };
 
+// Klik benda (raycasting). Geseran kamera tidak dianggap klik.
+const ray = new THREE.Raycaster();
+let down;
+renderer.domElement.onpointerdown = e => down = [e.clientX, e.clientY];
+renderer.domElement.onpointerup = e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), camera);
+  let hit = ray.intersectObjects(Object.values(items))[0]?.object;
+  while (hit && !hit.userData.id) hit = hit.parent;
+  if (hit) select(hit.userData.id);
+};
+
 // Kamera
 function view(position, target) {
   camera.position.set(...position);
@@ -115,10 +128,6 @@ $('day').onclick = () => mode(false);
 $('night').onclick = () => mode(true);
 $('power').oninput = $('color').oninput = light;
 
-mode(false);
-$('night').onclick = () => mode(true);
-$('power').oninput = $('color').oninput = light;
-
 new ResizeObserver(() => {
   const { clientWidth: w, clientHeight: h } = box;
   renderer.setSize(w, h);
@@ -131,10 +140,3 @@ mode(false);
 select('bed');
 $('free').click();
 renderer.setAnimationLoop(() => { outline.update(); renderer.render(scene, camera); });
-
-export function buildRoom(scene) {
-  box(scene, 12, .2, 12, '#b8a9a4', 0, -.1, 0);     // lantai
-  box(scene, 12, 6, .2, '#8389ad', 0, 3, -6.1);     // dinding belakang
-  box(scene, .2, 6, 12, '#b3b0d0', -6.1, 3, 0);     // dinding kiri
-  box(scene, 3.2, .8, 4, '#f5edf8', -3, .4, -3.8);  // kasur
-}
