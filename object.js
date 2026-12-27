@@ -67,6 +67,18 @@ export function buildRoom(scene) {
   g = item('desk', 'Meja gaming', 3.5, 0, -4.9);
   box(g, 2.8, .15, 1.3, C.wood, 0, 1.4, 0);
   for (const x of [-1.25, 1.25]) for (const z of [-.5, .5]) box(g, .12, 1.35, .12, C.wood, x, .68, z);
+  for (const x of [-.6, .6]) {              // dua monitor
+    box(g, 1.1, .7, .08, C.black, x, 2.05, -.35);
+    box(g, 1, .6, .02, cyan, x, 2.05, -.3);
+    box(g, .1, .3, .1, C.black, x, 1.6, -.38);
+  }
+  box(g, 1.1, .06, .4, C.black, -.2, 1.51, .25);   // keyboard
+  box(g, 1.1, .02, .05, C.pink, -.2, 1.55, .4);
+  ball(g, .1, C.white, .65, 1.53, .25).scale.y = .5; // mouse
+  box(g, .5, 1, .9, C.black, .8, .5, 0);            // PC tower
+  for (const y of [.3, .7]) add(g, new THREE.TorusGeometry(.14, .025, 8, 24), cyan, .8, y, .46);
+  box(g, 2.8, .04, .04, cyan, 0, 1.32, .66);        // LED meja
+
   g = item('chair', 'Kursi gaming', 3.5, 0, -3.3);
   box(g, 1, .18, 1, C.pink, 0, .8, 0);
   box(g, .9, 1.7, .18, C.black, 0, 1.75, .45);
@@ -78,6 +90,16 @@ export function buildRoom(scene) {
   box(g, 1.2, 3.4, 2, C.black, 0, 1.7, 0);
   box(g, .04, 3.2, .04, C.lilac, .62, 1.7, 0);
   for (const z of [-.2, .2]) ball(g, .08, C.pink, .66, 1.7, z);
+
+  g = item('arcade', 'Mesin arcade', 1.4, 0, -5.4);
+  box(g, 1, 1.5, .9, C.purple, 0, .75, 0);
+  box(g, 1, .2, 1.1, C.black, 0, 1.55, .1);
+  box(g, 1, 1.1, .6, C.purple, 0, 2.2, -.15);
+  box(g, .8, .7, .02, cyan, 0, 2.2, .16);
+  box(g, 1.05, .35, .7, C.pink, 0, 2.95, -.1);
+  cyl(g, .03, .03, .25, C.white, -.2, 1.77, .3);
+  ball(g, .08, C.pink, -.2, 1.93, .3);
+  for (const x of [.1, .3]) cyl(g, .07, .07, .08, cyan, x, 1.69, .35);
 
   g = item('plant', 'Tanaman', -5, 0, 4.7);
   cyl(g, .45, .3, .7, C.pink, 0, .35, 0);
